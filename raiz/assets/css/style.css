@@ -1,0 +1,49 @@
+/* Layout responsivo */
+main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+/* Cards com efeito hover */
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Status com cores dinâmicas */
+.status.cheio {
+    color: #2c7a7b; /* verde */
+}
+.status.vazio {
+    color: #e53e3e; /* vermelho */
+}
+.status.ligada {
+    color: #3182ce; /* azul */
+}
+.status.desligada {
+    color: #718096; /* cinza */
+}
+
+/* Alertas com destaque */
+.alert {
+    background: #fff5f5;
+    border-left: 5px solid #e53e3e;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* Cabeçalho fixo */
+header {
+    position: sticky;
+    top: 0;
+    background: #f4f6f9;
+    padding: 15px;
+    z-index: 1000;
+    border-bottom: 2px solid #e2e8f0;
+}

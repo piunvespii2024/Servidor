@@ -1,0 +1,27 @@
+#!/bin/bash
+# Script de reinstalação do Composer e dependências do projeto IoT Horta
+
+echo "🚀 Limpando instalação anterior..."
+rm -rf vendor composer composer.lock composer.json
+
+echo "📥 Baixando instalador do Composer..."
+php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+
+echo "⚙️ Instalando Composer localmente..."
+php composer-setup.php --filename=composer
+php -r "unlink('composer-setup.php');"
+
+echo "✅ Testando Composer..."
+php composer -V
+
+echo "📦 Criando composer.json..."
+php composer init --no-interaction --name="iotec/horta" --require="cboden/ratchet:^0.4.4"
+
+echo "📥 Instalando dependências (Ratchet e libs)..."
+php composer install
+
+echo "🔍 Verificando vendor/autoload.php..."
+ls -l vendor/autoload.php
+
+echo "🎉 Instalação concluída! Agora rode:"
+echo "php server.php"
